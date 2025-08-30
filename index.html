@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMD ASCII Art Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <span class="whitespace">
+ ______                                         
+/\__  _\                                        
+\/_/\ \/     ___ ___      __       __      __   
+   \ \ \   /' __` __`\  /'__`\   /'_ `\  /'__`\ 
+    \_\ \__/\ \/\ \/\ \/\ \L\.\_/\ \L\ \/\  __/ 
+    /\_____\ \_\ \_\ \_\ \__/.\_\ \____ \ \____\
+    \/_____/\/_/\/_/\/_/\/__/\/_/\/___L\ \/____/
+                                   /\____/      
+                                   \_/__/       
+                       ___                                          
+                     /'___`\                                        
+                    /\_\ /\ \                                       
+                    \/_/// /__                                      
+                       // /_\ \                                     
+                      /\______/                                     
+                      \/_____/                                                                                             
+ ______  ____    ____    ______  ______         
+/\  _  \/\  _`\ /\  _`\ /\__  _\/\__  _\        
+\ \ \L\ \ \,\L\_\ \ \/\_\/_/\ \/\/_/\ \/        
+ \ \  __ \/_\__ \\ \ \/_/_ \ \ \   \ \ \        
+  \ \ \/\ \/\ \L\ \ \ \L\ \ \_\ \__ \_\ \__     
+   \ \_\ \_\ `\____\ \____/ /\_____\/\_____\    
+    \/_/\/_/\/_____/\/___/  \/_____/\/_____/    
+        </span>
+        <p class="description">A web tool to upload images, apply filters, and generate ASCII art.</p>
+        
+        <div class="upload-container">
+            C:\>
+            <input type="file" id="imageUpload" class="file-input" accept="image/*" name="imageUpload">
+            <label class="upload-btn" for="imageUpload">Choose Image</label>
+            <div class="preview-box">
+                <img id="imagePreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt="Image preview">
+            </div>
+        </div>
+        
+        <div class="controls-container">
+            <div class="control-group">C:\>
+                <label for="asciiWidth">Characters:</label>
+                <input type="number" id="asciiWidth" min="20" max="400" value="100">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="brightness">Brightness:</label>
+                <input type="number" id="brightness" min="0" max="200" value="100">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="contrast">Contrast:</label>
+                <input type="number" id="contrast" min="0" max="200" value="100">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="saturation">Saturation:</label>
+                <input type="number" id="saturation" name="saturation" min="0" max="400" value="100">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="hue">Hue:</label>
+                <input type="number" id="hue" name="hue" min="0" max="360" value="0">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="grayscale">Grayscale:</label>
+                <input type="number" id="grayscale" name="grayscale" min="0" max="100" value="0">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="sepia">Sepia:</label>
+                <input type="number" id="sepia" name="sepia" min="0" max="100" value="0">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="invert">Invert Colors:</label>
+                <input type="number" id="invert" name="invert" min="0" max="100" value="0">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="use-threshold"><input type="checkbox" id="use-threshold" name="use-threshold"> Thresholding:</label>
+                <input type="number" id="thresholdOffset" name="thresholdOffset" min="0" max="255" step="1" value="128" disabled>
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="use-sharpen"><input type="checkbox" id="use-sharpen" name="use-sharpen"> Sharpness:</label>
+                <input type="number" id="sharpness" name="sharpness" min="1" max="20" value="9" step="0.1" disabled>
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="use-edgeDetection"><input type="checkbox" id="use-edgeDetection" name="use-edgeDetection"> Edge Detection:</label>
+                <input type="number" id="edgeIntensity" name="edgeIntensity" min="0" max="2" value="1" step="0.1" disabled>
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="asciiScale">ASCII gradient:</label>
+                <select id="asciiScale">
+                    <option value="normal" selected>Normal</option>
+                    <option value="alphabetic">Alphabetic</option>
+                    <option value="alphanumeric">Alphanumeric</option>
+                    <option value="arrow">Arrow</option>
+                    <option value="codepage437">Code Page 437</option>
+                    <option value="extended">Extended High</option>
+                    <option value="grayscale">Gray Scale</option>
+                    <option value="minimalist">Minimalist</option>
+                    <option value="math">Math Symbols</option>
+                    <option value="normal2">Normal 2</option>
+                    <option value="numerical">Numerical</option>
+                    <option value="max">Max</option>
+                    <option value="blockelement">Black and White</option>
+                </select>
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="spaceDensity">Space Density:</label>
+                <input type="number" id="spaceDensity" name="spaceDensity" min="0" max="40" value="1">
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="dithering">Quality Enhancements:</label>
+                <select id="dithering">
+                    <option value="none" selected>None</option>
+                    <option value="FloydSteinberg">Floyd-Steinberg</option>
+                    <option value="JJN">Jarvis, Judice och Ninke (JJN)</option>
+                    <option value="Stucki">Stucki Dithering</option>
+                    <option value="Atkinson">Atkinson Dithering</option>
+                </select>
+            </div>
+            
+            <div class="control-group">C:\>
+                <label for="transparentFrame">Transparent frame:</label>
+                <input type="number" id="transparentFrame" name="transparentFrame" min="0" max="10" value="0">
+            </div>
+            
+            <div class="action-buttons">
+                <button id="btn-clipboard" class="btn">Copy to Clipboard</button>
+                <button id="saveAscii" class="btn">Save ASCII Art</button>
+                <button id="saveAsPng" class="btn">Save as PNG</button>
+                <button id="reset-filters" class="btn">Reset Filters</button>
+            </div>
+        </div>
+        
+        <div class="preview-container">C:\> Your ASCII art:
+            <div class="preview-box">
+                <div id="asciiArt"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
